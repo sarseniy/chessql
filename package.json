@@ -1,0 +1,58 @@
+{
+  "name": "chessql",
+  "version": "0.1.0",
+  "description": "A PostgreSQL server that stores its data as chess games on Lichess or Chess.com",
+  "license": "Apache-2.0",
+  "author": "Arsenii Senokosov (https://github.com/sarseniy)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "chessql": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "assets/base.tar.br",
+    "NOTICE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sarseniy/chessql.git"
+  },
+  "homepage": "https://github.com/sarseniy/chessql#readme",
+  "bugs": "https://github.com/sarseniy/chessql/issues",
+  "keywords": [
+    "postgres",
+    "postgresql",
+    "chess",
+    "lichess",
+    "chess.com",
+    "pgn",
+    "database",
+    "pglite",
+    "wal",
+    "steganography",
+    "experiment"
+  ],
+  "scripts": {
+    "start": "node src/cli.ts",
+    "build": "tsc",
+    "build:base": "node scripts/build-base.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "bench": "node scripts/bench.ts",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "chess.js": "^1.4.0",
+    "pg": "^8.23.1",
+    "postgres": "^4.4.0",
+    "typescript": "^7.1.2"
+  }
+}
